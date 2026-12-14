@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Smart Agriculture</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14532d">
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch((error) => console.log(error));
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i data-lucide="sprout"></i></div>
+            <h2>Agro<span>Smart</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a href="vegetables.html"><i data-lucide="carrot"></i> Vegetables</a>
+            <a href="fruits.html"><i data-lucide="apple"></i> Fruits</a>
+            <a href="flowers.html"><i data-lucide="flower-2"></i> Flowers</a>
+        </nav>
+
+        <p class="menu-title">SMART FEATURES</p>
+
+        <nav>
+            <a href="#weather"><i data-lucide="cloud-sun"></i> Weather Analysis</a>
+            <a href="#soil"><i data-lucide="layers"></i> Soil Analysis</a>
+            <a href="#disease"><i data-lucide="scan-search"></i> Disease Detection</a>
+            <a href="#growth"><i data-lucide="chart-line"></i> Growth Analysis</a>
+            <a href="#calendar"><i data-lucide="calendar-days"></i> Plantation Calendar</a>
+            <a href="#fertilizer"><i data-lucide="flask-conical"></i> Fertilizer Guide</a>
+            <a href="#voice"><i data-lucide="mic"></i> Voice Assistant</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#settings"><i data-lucide="settings"></i> Settings</a>
+            <div class="help-card">
+                <i data-lucide="headset"></i>
+                <h4>Need Help?</h4>
+                <p>Get support for your farming journey.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="small-text">SMART AGRICULTURE PLATFORM</p>
+                <h2>Good Morning, Farmer! 👋</h2>
+                <p class="subtext">Welcome back to your smart farming dashboard.</p>
+            </div>
+
+            <div class="top-actions">
+                <select aria-label="Language">
+                    <option>English</option>
+                    <option>मराठी</option>
+                    <option>हिंदी</option>
+                </select>
+                <button class="icon-btn"><i data-lucide="bell"></i></button>
+                <div class="profile">F</div>
+            </div>
+        </header>
+
+        <!-- WEATHER BANNER -->
+        <section class="weather-banner" id="weather">
+            <div class="weather-info">
+                <div class="weather-icon"><i data-lucide="sun"></i></div>
+                <div>
+                    <p>WEATHER OVERVIEW</p>
+                    <h2>Today's Weather</h2>
+                    <span>Smart weather monitoring for your crops</span>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div><i data-lucide="thermometer-sun"></i><strong>28°C</strong><small>Temperature</small></div>
+                <div><i data-lucide="droplets"></i><strong>65%</strong><small>Humidity</small></div>
+                <div><i data-lucide="wind"></i><strong>12 km/h</strong><small>Wind Speed</small></div>
+                <div><i data-lucide="cloud-rain"></i><strong>10%</strong><small>Rain Chance</small></div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon green"><i data-lucide="heart-pulse"></i></div>
+                <p>Plant Health</p>
+                <h2>92%</h2>
+                <span class="positive">Healthy crops</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i data-lucide="droplet"></i></div>
+                <p>Water Level</p>
+                <h2>78%</h2>
+                <span class="positive">Good availability</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i data-lucide="mountain"></i></div>
+                <p>Soil Health</p>
+                <h2>86%</h2>
+                <span class="positive">Good soil condition</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i data-lucide="sprout"></i></div>
+                <p>Active Crops</p>
+                <h2>12</h2>
+                <span class="positive">Currently monitored</span>
+            </div>
+        </section>
+
+        <!-- SOIL AND GROWTH -->
+        <section class="content-grid">
+
+            <div class="panel soil-panel" id="soil">
+                <div class="panel-heading">
+                    <div>
+                        <p class="small-text">SOIL MONITORING</p>
+                        <h3>Soil Analysis</h3>
+                    </div>
+                    <span class="status">Good Condition</span>
+                </div>
+
+                <div class="soil-visual">
+                    <div class="soil-circle">
+                        <i data-lucide="sprout"></i>
+                        <strong>86%</strong>
+                        <small>Soil Health</small>
+                    </div>
+                </div>
+
+                <div class="soil-values">
+                    <div><span>Nitrogen</span><strong>72%</strong></div>
+                    <div><span>Phosphorus</span><strong>65%</strong></div>
+                    <div><span>Potassium</span><strong>80%</strong></div>
+                    <div><span>Soil pH</span><strong>6.8</strong></div>
+                </div>
+            </div>
+
+            <div class="panel growth-panel" id="growth">
+                <div class="panel-heading">
+                    <div>
+                        <p class="small-text">CROP PERFORMANCE</p>
+                        <h3>Growth Analysis</h3>
+                    </div>
+                    <select aria-label="Growth period">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                    </select>
+                </div>
+
+                <div class="growth-chart">
+                    <div class="chart-y">
+                        <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+                    </div>
+                    <div class="chart-area">
+                        <div class="chart-lines">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="growthFill" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#91d84e" stop-opacity=".35"/>
+                                    <stop offset="100%" stop-color="#91d84e" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0 175 C70 155 80 130 150 145 S230 95 300 115 S390 60 450 85 S530 35 600 25 L600 220 L0 220 Z" fill="url(#growthFill)"/>
+                            <path d="M0 175 C70 155 80 130 150 145 S230 95 300 115 S390 60 450 85 S530 35 600 25" fill="none" stroke="#65ad36" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="chart-labels">
+                    <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CROP CATEGORY -->
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="small-text">MANAGE YOUR FARM</p>
+                    <h2>Explore Crop Categories</h2>
+                    <p class="subtext">Select a crop category to explore smart farming recommendations.</p>
+                </div>
+                <span class="view-label">3 Categories</span>
+            </div>
+
+            <div class="crop-grid">
+                <a href="vegetables.html" class="crop-card">
+                    <img src="./images/vegetables.jpg" alt="Vegetables">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">FRESH & HEALTHY</span>
+                        <h3>Vegetables</h3>
+                        <p>Plantation, soil, fertilizer and disease management.</p>
+                        <span class="explore">Explore Category <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="fruits.html" class="crop-card">
+                    <img src="images/fruits.jpg" alt="Fruits">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">FRUIT FARMING</span>
+                        <h3>Fruits</h3>
+                        <p>Discover fruit cultivation and growth recommendations.</p>
+                        <span class="explore">Explore Category <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="flowers.html" class="crop-card">
+                    <img src="images/flowers.jpg" alt="Flowers">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">FLOWER FARMING</span>
+                        <h3>Flowers</h3>
+                        <p>Explore flower plantation and care guidance.</p>
+                        <span class="explore">Explore Category <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SMART FEATURES -->
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="small-text">POWERFUL FARMING TOOLS</p>
+                    <h2>Smart Agriculture Features</h2>
+                    <p class="subtext">Technology-driven tools for better farming decisions.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+
+                <a href="weather.html" class="feature-card">
+                    <div class="feature-icon blue"><i data-lucide="cloud-sun"></i></div>
+                    <h3>Weather Forecast</h3>
+                    <p>Weather updates and climate change analysis.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="soil.html" class="feature-card">
+                    <div class="feature-icon orange"><i data-lucide="test-tube"></i></div>
+                    <h3>Soil Fertility</h3>
+                    <p>Check soil minerals, NPK values and pH level.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="disease.html" class="feature-card">
+                    <div class="feature-icon red"><i data-lucide="scan-search"></i></div>
+                    <h3>AI Disease Detection</h3>
+                    <p>Upload a leaf image to check plant diseases.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="growth.html" class="feature-card">
+                    <div class="feature-icon green"><i data-lucide="chart-no-axes-combined"></i></div>
+                    <h3>Growth Analysis</h3>
+                    <p>Monitor crop growth and plant health.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="plantation.html" class="feature-card">
+                    <div class="feature-icon purple"><i data-lucide="calendar-check"></i></div>
+                    <h3>Plantation Calendar</h3>
+                    <p>Find the best plantation season for crops.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="fertilizer.html" class="feature-card">
+                    <div class="feature-icon yellow"><i data-lucide="flask-conical"></i></div>
+                    <h3>Fertilizer Guide</h3>
+                    <p>Get fertilizer recommendations for crops.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="irrigation.html" class="feature-card">
+                    <div class="feature-icon blue"><i data-lucide="waves"></i></div>
+                    <h3>Irrigation Management</h3>
+                    <p>Manage crop water requirements efficiently.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="prevention.html" class="feature-card">
+                    <div class="feature-icon green"><i data-lucide="shield-check"></i></div>
+                    <h3>Prevention & Treatment</h3>
+                    <p>Get crop protection and treatment guidance.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+                <a href="harvest.html" class="feature-card">
+                    <div class="feature-icon orange"><i data-lucide="wheat"></i></div>
+                    <h3>Harvest Information</h3>
+                    <p>Learn about crop maturity and harvesting.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- DISEASE DETECTION -->
+        <section class="panel upload-panel" id="disease">
+            <div>
+                <p class="small-text">AI POWERED TOOL</p>
+                <h2>Plant Disease Detection</h2>
+                <p>Upload a plant leaf image to identify possible diseases and get treatment recommendations.</p>
+            </div>
+
+            <label class="upload-button">
+                <i data-lucide="upload-cloud"></i>
+                Upload Leaf Image
+                <input type="file" accept="image/*">
+            </label>
+        </section>
+
+        <!-- OTHER SECTIONS -->
+        <section class="bottom-grid">
+
+            <div class="panel" id="calendar">
+                <div class="feature-icon purple"><i data-lucide="calendar-days"></i></div>
+                <h3>Plantation Calendar</h3>
+                <p>Find suitable plantation seasons and crop schedules.</p>
+                <span class="coming">Calendar Section</span>
+            </div>
+
+            <div class="panel" id="fertilizer">
+                <div class="feature-icon orange"><i data-lucide="flask-conical"></i></div>
+                <h3>Fertilizer Guide</h3>
+                <p>Explore fertilizer recommendations and crop nutrition.</p>
+                <span class="coming">Fertilizer Section</span>
+            </div>
+
+            <div class="panel" id="irrigation">
+                <div class="feature-icon blue"><i data-lucide="droplets"></i></div>
+                <h3>Irrigation Management</h3>
+                <p>Understand water needs and irrigation planning.</p>
+                <span class="coming">Irrigation Section</span>
+            </div>
+
+            <div class="panel" id="prevention">
+                <div class="feature-icon green"><i data-lucide="shield-check"></i></div>
+                <h3>Prevention & Treatment</h3>
+                <p>Explore disease prevention and crop treatment guidance.</p>
+                <span class="coming">Plant Protection</span>
+            </div>
+
+            <div class="panel" id="harvest">
+                <div class="feature-icon yellow"><i data-lucide="wheat"></i></div>
+                <h3>Harvest Information</h3>
+                <p>Learn about harvesting time and crop maturity.</p>
+                <span class="coming">Harvest Section</span>
+            </div>
+
+            <div class="panel" id="voice">
+                <div class="feature-icon purple"><i data-lucide="mic"></i></div>
+                <h3>Voice Assistant</h3>
+                <p>Voice-based farming assistance in multiple languages.</p>
+                <button class="voice-button" onclick="startVoiceAssistant()">
+    <i data-lucide="mic"></i> Start Assistant
+</button>
+<p id="voice-result"></p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 AgroSmart. Smart Technology for Smart Farming.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+<script>
+function startVoiceAssistant() {
+    const result = document.getElementById("voice-result");
+
+    if (!('webkitSpeechRecognition' in window)) {
+        result.innerText = "Please use Google Chrome for Voice Assistant.";
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "mr-IN";
+    recognition.start();
+
+    result.innerText = "Listening... कृपया बोला.";
+
+    recognition.onresult = function(event) {
+        const speech = event.results[0][0].transcript;
+        result.innerText = "You said: " + speech;
+    };
+
+    recognition.onerror = function() {
+        result.innerText = "Voice recognition failed. Please try again.";
+    };
+}
+</script>
+</body>
+</html>

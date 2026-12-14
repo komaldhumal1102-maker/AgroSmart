@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart | Disease Detection</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3f8f4;color:#20372a}
+header{background:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 15px #0001}
+.logo{font-size:24px;font-weight:bold;color:#16834a}
+a{color:#16834a;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:35px 22px}
+.hero{background:linear-gradient(120deg,#126b3d,#43ad70);color:white;padding:38px;border-radius:20px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{line-height:1.7}
+.card{background:white;padding:28px;border-radius:18px;margin-top:25px;box-shadow:0 5px 18px #0001}
+.upload{border:2px dashed #54a878;border-radius:16px;padding:35px;text-align:center;margin-top:20px}
+.upload i{width:45px;height:45px;color:#16834a}
+input{margin:20px auto;display:block;max-width:100%}
+button{background:#16834a;color:white;border:0;padding:13px 25px;border-radius:9px;font-weight:bold;cursor:pointer}
+#preview{max-width:230px;max-height:220px;display:none;margin:15px auto;border-radius:12px}
+#message{margin-top:15px;color:#16834a;font-weight:bold}
+footer{text-align:center;padding:25px;color:#829087}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><i data-lucide="sprout"></i> AgroSmart</div>
+<a href="dashboard.html">← Back to Dashboard</a>
+</header>
+<main>
+<section class="hero">
+<h1>AI Plant Disease Detection</h1>
+<p>Upload a clear image of a plant leaf to prepare it for disease analysis.</p>
+</section>
+
+<section class="card">
+<h2>Upload Plant Leaf Image</h2>
+<p style="color:#718078;margin-top:10px">Choose a clear photo of the affected leaf.</p>
+<div class="upload">
+<i data-lucide="image-plus"></i>
+<h3>Choose Leaf Image</h3>
+<input type="file" id="leafImage" accept="image/*">
+<img id="preview" alt="Selected leaf preview">
+<button onclick="showMessage()">Prepare Image</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section class="card">
+<h2>Important Tips</h2>
+<p style="line-height:2;margin-top:12px">
+🌿 Take a clear photo in good light.<br>
+🌿 Keep the leaf fully visible.<br>
+🌿 Avoid blurry images.<br>
+🌿 Upload one leaf image at a time.
+</p>
+</section>
+</main>
+<footer>AgroSmart © 2026 | Smart Agriculture Platform</footer>
+<script>
+const input=document.getElementById("leafImage");
+const preview=document.getElementById("preview");
+input.addEventListener("change",function(){
+if(this.files && this.files[0]){
+preview.src=URL.createObjectURL(this.files[0]);
+preview.style.display="block";
+document.getElementById("message").textContent="";
+}
+});
+function showMessage(){
+if(!input.files.length){
+document.getElementById("message").textContent="Please select a leaf image first.";
+return;
+}
+document.getElementById("message").textContent="Image selected successfully! AI analysis will be connected by the project team.";
+}
+lucide.createIcons();
+</script>
+</body>
+</html>

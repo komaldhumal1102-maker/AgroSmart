@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Soil Fertility</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #20352a;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px #183b2510;
+        }
+
+        .logo {
+            color: #16834a;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #16834a;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #126b3d, #36a66a);
+            color: white;
+            padding: 38px;
+            border-radius: 22px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin: 30px 0 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #173c2510;
+            border: 1px solid #e7efe9;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: #e4f5e9;
+            color: #16834a;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #1d5737;
+        }
+
+        .card p {
+            color: #718078;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            overflow-x: auto;
+            box-shadow: 0 5px 20px #173c2510;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid #e9eee9;
+        }
+
+        th {
+            color: #16834a;
+            background: #eff8f1;
+        }
+
+        .tips {
+            background: #e7f5eb;
+            border-left: 5px solid #239b59;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 25px;
+            line-height: 1.9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #829087;
+        }
+
+        @media(max-width:600px) {
+            .hero h1 { font-size: 25px; }
+            .hero { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><i data-lucide="sprout"></i> AgroSmart</div>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Soil Fertility & Analysis</h1>
+        <p>
+            Understand your soil quality, pH level and essential nutrients.
+            Healthy soil helps farmers grow healthy crops and improve productivity.
+        </p>
+    </section>
+
+    <h2 class="section-title">Soil Health Parameters</h2>
+
+    <section class="grid">
+
+        <div class="card">
+            <div class="card-icon"><i data-lucide="droplets"></i></div>
+            <h3>Soil pH Level</h3>
+            <p>Soil pH indicates whether soil is acidic, neutral or alkaline.
+            Most crops grow well in slightly acidic to neutral soil.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i data-lucide="flask-conical"></i></div>
+            <h3>Nitrogen (N)</h3>
+            <p>Nitrogen supports leaf growth and helps plants develop healthy green leaves.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i data-lucide="sprout"></i></div>
+            <h3>Phosphorus (P)</h3>
+            <p>Phosphorus supports strong roots, flowering and fruit development.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon"><i data-lucide="leaf"></i></div>
+            <h3>Potassium (K)</h3>
+            <p>Potassium helps plants manage water, improve strength and resist stress.</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Types of Soil</h2>
+
+    <section class="grid">
+
+        <div class="card">
+            <h3>Clay Soil</h3>
+            <p>Holds more water and nutrients. Good drainage management is important.</p>
+        </div>
+
+        <div class="card">
+            <h3>Sandy Soil</h3>
+            <p>Drains water quickly. Organic matter can help improve its water retention.</p>
+        </div>
+
+        <div class="card">
+            <h3>Loamy Soil</h3>
+            <p>A balanced mixture of sand, silt and clay. Suitable for many crops.</p>
+        </div>
+
+        <div class="card">
+            <h3>Silty Soil</h3>
+            <p>Has fine particles and can retain moisture and nutrients.</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Crop-wise Soil Requirements</h2>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>Crop</th>
+                <th>Suitable Soil</th>
+                <th>Approx. Preferred pH</th>
+            </tr>
+            <tr>
+                <td>Tomato</td>
+                <td>Well-drained loamy soil</td>
+                <td>6.0 – 6.8</td>
+            </tr>
+            <tr>
+                <td>Onion</td>
+                <td>Fertile loamy soil</td>
+                <td>6.0 – 7.0</td>
+            </tr>
+            <tr>
+                <td>Mango</td>
+                <td>Deep, well-drained soil</td>
+                <td>5.5 – 7.5</td>
+            </tr>
+            <tr>
+                <td>Grapes</td>
+                <td>Well-drained sandy loam</td>
+                <td>6.0 – 7.5</td>
+            </tr>
+            <tr>
+                <td>Rose</td>
+                <td>Rich, well-drained loamy soil</td>
+                <td>6.0 – 6.5</td>
+            </tr>
+        </table>
+    </div>
+
+    <h2 class="section-title">Soil Improvement Tips</h2>
+
+    <div class="tips">
+        <p>🌱 Add compost and organic matter to improve soil health.</p>
+        <p>💧 Avoid excessive irrigation and waterlogging.</p>
+        <p>🧪 Test soil regularly to understand nutrient levels.</p>
+        <p>🌾 Use fertilizers according to soil test recommendations.</p>
+        <p>♻️ Practice crop rotation to maintain soil fertility.</p>
+    </div>
+
+</main>
+
+<footer>
+    AgroSmart © 2026 | Smart Agriculture Platform
+</footer>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

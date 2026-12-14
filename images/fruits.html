@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits | AgroSmart</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i data-lucide="sprout"></i></div>
+            <h2>Agro<span>Smart</span></h2>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+        <nav>
+            <a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+            <a href="vegetables.html"><i data-lucide="carrot"></i> Vegetables</a>
+            <a href="fruits.html" class="active"><i data-lucide="apple"></i> Fruits</a>
+            <a href="flowers.html"><i data-lucide="flower-2"></i> Flowers</a>
+        </nav>
+
+        <p class="menu-title">FRUIT FEATURES</p>
+        <nav>
+            <a href="weather.html"><i data-lucide="cloud-sun"></i> Weather Requirements</a>
+            <a href="soil.html"><i data-lucide="layers"></i> Soil Requirements</a>
+            <a href="#season"><i data-lucide="calendar"></i> Plantation Season</a>
+            <a href="#guide"><i data-lucide="sprout"></i> Plantation Guide</a>
+            <a href="#fertilizer"><i data-lucide="flask-conical"></i> Fertilizer</a>
+            <a href="#irrigation"><i data-lucide="droplets"></i> Irrigation</a>
+            <a href="#growth"><i data-lucide="chart-line"></i> Growth Analysis</a>
+            <a href="#disease"><i data-lucide="scan-search"></i> Disease Detection</a>
+            <a href="#prevention"><i data-lucide="shield-check"></i> Prevention & Treatment</a>
+            <a href="#harvest"><i data-lucide="wheat"></i> Harvest Information</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="small-text">AGROSMART / CROP MANAGEMENT</p>
+                <h2>Fruit Farming 🍎</h2>
+                <p class="subtext">Smart guidance for better fruit cultivation.</p>
+            </div>
+            <div class="top-actions">
+                <a href="dashboard.html" class="view-label">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <section class="weather-banner" id="weather">
+            <div class="weather-info">
+                <div class="weather-icon"><i data-lucide="apple"></i></div>
+                <div>
+                    <p>SMART CROP MANAGEMENT</p>
+                    <h2>Grow Quality Fruits</h2>
+                    <span>Plan, monitor and improve your fruit farming.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="small-text">CHOOSE YOUR CROP</p>
+                    <h2>Fruit Categories</h2>
+                    <p class="subtext">Select a fruit to explore its farming information.</p>
+                </div>
+            </div>
+
+            <div class="crop-grid">
+
+                <a href="#guide" class="crop-card">
+                    <img src="images/mango.jpg" alt="Mango">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">POPULAR FRUIT</span>
+                        <h3>Mango</h3>
+                        <p>Explore mango plantation and crop care.</p>
+                        <span class="explore">View Details <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="#guide" class="crop-card">
+                    <img src="images/grapes.jpg" alt="Grapes">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">POPULAR FRUIT</span>
+                        <h3>Grapes</h3>
+                        <p>Learn grape cultivation and management.</p>
+                        <span class="explore">View Details <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a href="#guide" class="crop-card">
+                    <img src="images/banana.jpg" alt="Banana">
+                    <div class="crop-card-content">
+                        <span class="crop-tag">POPULAR FRUIT</span>
+                        <h3>Banana</h3>
+                        <p>Discover banana growing recommendations.</p>
+                        <span class="explore">View Details <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="small-text">COMPLETE CROP GUIDANCE</p>
+                    <h2>Fruit Farming Features</h2>
+                    <p class="subtext">All essential information for successful fruit farming.</p>
+                </div>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card" id="weather-info">
+                    <div class="feature-icon blue"><i data-lucide="cloud-sun"></i></div>
+                    <h3>Weather Requirements</h3>
+                    <p>Temperature, humidity, sunlight and suitable climate information.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="soil">
+                    <div class="feature-icon orange"><i data-lucide="layers"></i></div>
+                    <h3>Soil Requirements</h3>
+                    <p>Suitable soil type, pH level and nutrient requirements.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="season">
+                    <div class="feature-icon purple"><i data-lucide="calendar-days"></i></div>
+                    <h3>Best Plantation Season</h3>
+                    <p>Discover the best time and season for fruit plantation.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="guide">
+                    <div class="feature-icon green"><i data-lucide="sprout"></i></div>
+                    <h3>Plantation Guide</h3>
+                    <p>Step-by-step guidance for planting and crop management.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="fertilizer">
+                    <div class="feature-icon yellow"><i data-lucide="flask-conical"></i></div>
+                    <h3>Fertilizer Recommendation</h3>
+                    <p>Crop nutrition and fertilizer recommendations.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="irrigation">
+                    <div class="feature-icon blue"><i data-lucide="droplets"></i></div>
+                    <h3>Irrigation Management</h3>
+                    <p>Water requirements and irrigation scheduling.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="growth">
+                    <div class="feature-icon green"><i data-lucide="chart-line"></i></div>
+                    <h3>Growth Analysis</h3>
+                    <p>Monitor plant growth and crop development stages.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="disease">
+                    <div class="feature-icon red"><i data-lucide="scan-search"></i></div>
+                    <h3>Disease Detection</h3>
+                    <p>Identify possible fruit plant diseases using images.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="prevention">
+                    <div class="feature-icon green"><i data-lucide="shield-check"></i></div>
+                    <h3>Prevention & Treatment</h3>
+                    <p>Learn crop protection and disease treatment methods.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+                <div class="feature-card" id="harvest">
+                    <div class="feature-icon orange"><i data-lucide="wheat"></i></div>
+                    <h3>Harvest Information</h3>
+                    <p>Understand harvesting time and fruit maturity signs.</p>
+                    <span>Explore <i data-lucide="arrow-up-right"></i></span>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 AgroSmart. Smart Technology for Smart Farming.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

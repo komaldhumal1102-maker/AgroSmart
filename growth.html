@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart | Growth Analysis</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f3f8f4;color:#20372a}
+header{background:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 15px #0001}
+.logo{font-size:24px;font-weight:bold;color:#16834a}
+a{color:#16834a;text-decoration:none;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:35px 22px}
+.hero{background:linear-gradient(120deg,#126b3d,#43ad70);color:white;padding:38px;border-radius:20px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
+.card{background:white;padding:24px;border-radius:17px;box-shadow:0 5px 18px #0001}
+.card i{color:#16834a;width:35px;height:35px;margin-bottom:15px}
+.card h3{color:#17623a;margin-bottom:10px}
+.card p{color:#718078;line-height:1.6}
+h2{margin-top:32px;margin-bottom:15px}
+.chart{background:white;padding:25px;border-radius:17px;box-shadow:0 5px 18px #0001}
+.bar{margin:20px 0}
+.bar span{display:block;margin-bottom:8px;font-weight:bold}
+.track{height:13px;background:#e8f0e9;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#16834a,#63c78b);border-radius:20px}
+footer{text-align:center;padding:25px;color:#829087}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><i data-lucide="sprout"></i> AgroSmart</div>
+<a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main>
+<section class="hero">
+<h1>Plant Growth Analysis</h1>
+<p>Monitor crop growth stages, plant development and important growth factors.</p>
+</section>
+
+<h2>Growth Monitoring</h2>
+<section class="grid">
+<div class="card">
+<i data-lucide="sprout"></i>
+<h3>Plant Height</h3>
+<p>Monitor plant height regularly to understand crop development.</p>
+</div>
+<div class="card">
+<i data-lucide="leaf"></i>
+<h3>Leaf Health</h3>
+<p>Observe leaf colour, size and condition for signs of healthy growth.</p>
+</div>
+<div class="card">
+<i data-lucide="droplets"></i>
+<h3>Water Level</h3>
+<p>Maintain suitable soil moisture according to crop requirements.</p>
+</div>
+<div class="card">
+<i data-lucide="sun"></i>
+<h3>Sunlight</h3>
+<p>Ensure crops receive adequate sunlight for proper development.</p>
+</div>
+</section>
+
+<h2>Plant Growth Stages</h2>
+<section class="chart">
+<div class="bar">
+<span>1. Germination</span>
+<div class="track"><div class="fill" style="width:20%"></div></div>
+</div>
+<div class="bar">
+<span>2. Seedling Stage</span>
+<div class="track"><div class="fill" style="width:40%"></div></div>
+</div>
+<div class="bar">
+<span>3. Vegetative Growth</span>
+<div class="track"><div class="fill" style="width:60%"></div></div>
+</div>
+<div class="bar">
+<span>4. Flowering Stage</span>
+<div class="track"><div class="fill" style="width:80%"></div></div>
+</div>
+<div class="bar">
+<span>5. Harvest Stage</span>
+<div class="track"><div class="fill" style="width:100%"></div></div>
+</div>
+</section>
+
+<h2>Growth Improvement Tips</h2>
+<section class="grid">
+<div class="card"><h3>🌱 Soil Testing</h3><p>Check soil nutrients regularly.</p></div>
+<div class="card"><h3>💧 Proper Irrigation</h3><p>Avoid excess and insufficient watering.</p></div>
+<div class="card"><h3>🌿 Nutrient Supply</h3><p>Use fertilizers based on crop needs and soil tests.</p></div>
+</section>
+</main>
+
+<footer>AgroSmart © 2026 | Smart Agriculture Platform</footer>
+<script>lucide.createIcons();</script>
+</body>
+</html>
