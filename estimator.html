@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Profit Estimator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #e1ead0, #a5c96b, #5f8248);
+            min-height: 100vh;
+            padding: 25px;
+            color: #173b25;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .back-btn {
+            background: #14532d;
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading p {
+            color: #426b38;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .heading h1 {
+            font-family: 'Outfit', sans-serif;
+            color: #14532d;
+            font-size: 32px;
+            margin: 8px 0;
+        }
+
+        .heading span {
+            color: #365a35;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.58);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(30,70,30,0.10);
+        }
+
+        .card h2 {
+            font-family: 'Outfit', sans-serif;
+            color: #14532d;
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #214d2d;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #a5c28e;
+            border-radius: 10px;
+            background: #f8fff2;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 10px;
+            background: #14532d;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #236b3c;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .result-box {
+            background: #e4f0d5;
+            border: 1px solid #b5d09c;
+            border-radius: 13px;
+            padding: 18px;
+        }
+
+        .result-box p {
+            color: #536b4b;
+            font-size: 13px;
+        }
+
+        .result-box h3 {
+            color: #14532d;
+            font-size: 23px;
+            margin-top: 8px;
+        }
+
+        .profit {
+            background: #d5e8c2;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .profit h3 {
+            color: #14532d;
+            margin-bottom: 6px;
+        }
+
+        .note {
+            color: #53674c;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 15px; }
+            .form-grid, .result-grid { grid-template-columns: 1fr; }
+            .heading h1 { font-size: 26px; }
+            .card { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div class="logo">🌱 AgroSmart</div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </div>
+
+    <div class="heading">
+        <p>SMART FARMING FEATURE</p>
+        <h1>Profit & Input Estimator</h1>
+        <span>Estimate your farming cost, production and expected profit.</span>
+    </div>
+
+    <div class="card">
+        <h2>Enter Your Farming Details</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="crop">Select Crop</label>
+                <select id="crop">
+                    <option value="">-- Select Crop --</option>
+                    <option>Wheat</option>
+                    <option>Rice</option>
+                    <option>Cotton</option>
+                    <option>Soybean</option>
+                    <option>Maize</option>
+                    <option>Sugarcane</option>
+                    <option>Tomato</option>
+                    <option>Onion</option>
+                    <option>Groundnut</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="duration">Crop Duration (Days)</label>
+                <input type="number" id="duration" placeholder="e.g. 120" min="1">
+            </div>
+
+            <div class="field">
+                <label for="water">Water Requirement</label>
+                <select id="water">
+                    <option value="">-- Select --</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="area">Land Area (Acres)</label>
+                <input type="number" id="area" placeholder="e.g. 2" min="0.01" step="0.01">
+            </div>
+
+            <div class="field">
+                <label for="cost">Total Farming Cost (₹)</label>
+                <input type="number" id="cost" placeholder="e.g. 25000" min="0">
+            </div>
+
+            <div class="field">
+                <label for="yield">Expected Production (Quintals)</label>
+                <input type="number" id="yield" placeholder="e.g. 30" min="0">
+            </div>
+
+            <div class="field full">
+                <label for="price">Expected Selling Price (₹ per Quintal)</label>
+                <input type="number" id="price" placeholder="e.g. 2500" min="0">
+            </div>
+
+        </div>
+
+        <button onclick="calculateProfit()">Calculate Estimated Profit</button>
+
+        <div id="result">
+            <h2 style="margin-top:25px;">📊 Your Farming Estimate</h2>
+
+            <div class="result-grid">
+                <div class="result-box">
+                    <p>Expected Revenue</p>
+                    <h3 id="revenue">₹0</h3>
+                </div>
+
+                <div class="result-box">
+                    <p>Total Farming Cost</p>
+                    <h3 id="totalCost">₹0</h3>
+                </div>
+
+                <div class="result-box">
+                    <p>Land Area</p>
+                    <h3 id="totalArea">0 Acres</h3>
+                </div>
+
+                <div class="result-box">
+                    <p>Crop Duration</p>
+                    <h3 id="totalDuration">0 Days</h3>
+                </div>
+            </div>
+
+            <div class="profit">
+                <h3 id="profitTitle">Estimated Profit</h3>
+                <h2 id="profitAmount">₹0</h2>
+                <p id="profitMessage"></p>
+            </div>
+        </div>
+
+        <p class="note">
+            Note: This is a basic frontend estimate based on the values you enter.
+            Actual profit depends on market prices, crop yield, weather,
+            labour, transport and other expenses. Water requirement is
+            selected for display only and is not independently verified.
+        </p>
+    </div>
+</div>
+
+<script>
+    function calculateProfit() {
+        const crop = document.getElementById("crop").value;
+        const duration = Number(document.getElementById("duration").value);
+        const water = document.getElementById("water").value;
+        const area = Number(document.getElementById("area").value);
+        const cost = Number(document.getElementById("cost").value);
+        const yieldAmount = Number(document.getElementById("yield").value);
+        const price = Number(document.getElementById("price").value);
+
+        if (
+            !crop || !water ||
+            duration <= 0 || area <= 0 ||
+            cost < 0 || yieldAmount <= 0 || price <= 0 ||
+            !Number.isFinite(duration + area + cost + yieldAmount + price)
+        ) {
+            alert("Please enter valid details in all fields.");
+            return;
+        }
+
+        const revenue = yieldAmount * price;
+        const profit = revenue - cost;
+
+        document.getElementById("revenue").textContent =
+            "₹" + revenue.toLocaleString("en-IN");
+
+        document.getElementById("totalCost").textContent =
+            "₹" + cost.toLocaleString("en-IN");
+
+        document.getElementById("totalArea").textContent =
+            area + " Acres";
+
+        document.getElementById("totalDuration").textContent =
+            duration + " Days";
+
+        document.getElementById("profitTitle").textContent =
+            profit >= 0 ? "Estimated Profit" : "Estimated Loss";
+
+        document.getElementById("profitAmount").textContent =
+            "₹" + Math.abs(profit).toLocaleString("en-IN");
+
+        document.getElementById("profitMessage").textContent =
+            profit >= 0
+            ? "Your estimated revenue is higher than your entered cost."
+            : "Your entered farming cost is higher than your estimated revenue.";
+
+        document.getElementById("result").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
