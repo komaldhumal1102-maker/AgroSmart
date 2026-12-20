@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Flowers</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #e1ead0, #a5c96b);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            background: #14532d;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        select {
+            padding: 11px 16px;
+            border: 2px solid #14532d;
+            border-radius: 10px;
+            background: white;
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            color: #14532d;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #355b32;
+            margin-bottom: 30px;
+        }
+
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .flower-card {
+            background: linear-gradient(135deg, #276b3d, #14532d);
+            color: white;
+            padding: 22px;
+            border-radius: 18px;
+            box-shadow: 0 7px 18px rgba(20, 83, 45, 0.15);
+            transition: 0.3s;
+        }
+
+        .flower-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .flower-card h2 {
+            color: #d9f99d;
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .flower-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+
+        <select id="languageSelect" onchange="showFlowers()">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <h1 id="pageTitle">Flower Farming</h1>
+    <p class="subtitle" id="pageSubtitle">Explore 20 popular flowers and their basic farming information.</p>
+
+    <div class="flower-grid" id="flowerGrid"></div>
+
+</div>
+
+<script>
+const flowers = [
+    {
+        en: "Rose",
+        mr: "गुलाब",
+        enInfo: "Needs sunlight and well-drained soil. Regular pruning helps healthy growth.",
+        mrInfo: "गुलाबाला सूर्यप्रकाश आणि पाण्याचा चांगला निचरा होणारी जमीन आवश्यक असते. नियमित छाटणी फायदेशीर ठरते."
+    },
+    {
+        en: "Marigold",
+        mr: "झेंडू",
+        enInfo: "Grows well in sunlight and fertile soil. Avoid waterlogging.",
+        mrInfo: "झेंडू सूर्यप्रकाश आणि सुपीक जमिनीत चांगला वाढतो. पाणी साचू देऊ नये."
+    },
+    {
+        en: "Jasmine",
+        mr: "मोगरा",
+        enInfo: "Prefers warm conditions, sunlight and well-drained soil.",
+        mrInfo: "मोगऱ्याला उबदार हवामान, सूर्यप्रकाश आणि पाण्याचा निचरा होणारी जमीन आवडते."
+    },
+    {
+        en: "Chrysanthemum",
+        mr: "शेवंती",
+        enInfo: "Grows well in fertile soil with good sunlight and proper watering.",
+        mrInfo: "शेवंती सुपीक जमीन, चांगला सूर्यप्रकाश आणि योग्य पाण्यामुळे चांगली वाढते."
+    },
+    {
+        en: "Hibiscus",
+        mr: "जास्वंद",
+        enInfo: "Needs sunlight and regular watering. Pruning supports new growth.",
+        mrInfo: "जास्वंदाला सूर्यप्रकाश आणि नियमित पाणी आवश्यक असते. छाटणीमुळे नवीन फांद्या येतात."
+    },
+    {
+        en: "Gerbera",
+        mr: "जरबेरा",
+        enInfo: "Prefers well-drained soil and moderate sunlight. Avoid excess water.",
+        mrInfo: "जरबेराला पाण्याचा चांगला निचरा होणारी जमीन आणि मध्यम सूर्यप्रकाश आवडतो."
+    },
+    {
+        en: "Tuberose",
+        mr: "निशिगंध",
+        enInfo: "Grows well in sunny places with fertile, well-drained soil.",
+        mrInfo: "निशिगंध सूर्यप्रकाश असलेल्या ठिकाणी आणि सुपीक जमिनीत चांगला वाढतो."
+    },
+    {
+        en: "Sunflower",
+        mr: "सूर्यफूल",
+        enInfo: "Needs plenty of sunlight and soil with good drainage.",
+        mrInfo: "सूर्यफुलाला भरपूर सूर्यप्रकाश आणि पाण्याचा निचरा होणारी जमीन आवश्यक असते."
+    },
+    {
+        en: "Lotus",
+        mr: "कमळ",
+        enInfo: "An aquatic flower that grows in ponds and water containers.",
+        mrInfo: "कमळ हे पाण्यात वाढणारे फूल असून तलावात किंवा पाण्याच्या टाकीत वाढवता येते."
+    },
+    {
+        en: "Dahlia",
+        mr: "डेलिया",
+        enInfo: "Prefers sunlight, fertile soil and regular watering.",
+        mrInfo: "डेलियाला सूर्यप्रकाश, सुपीक जमीन आणि नियमित पाणी आवश्यक असते."
+    },
+    {
+        en: "Carnation",
+        mr: "कार्नेशन",
+        enInfo: "Needs well-drained soil and suitable sunlight for healthy flowering.",
+        mrInfo: "कार्नेशनला पाण्याचा निचरा होणारी जमीन आणि योग्य सूर्यप्रकाश आवश्यक असतो."
+    },
+    {
+        en: "Gladiolus",
+        mr: "ग्लॅडिओलस",
+        enInfo: "Grows well in sunny locations with loose, well-drained soil.",
+        mrInfo: "ग्लॅडिओलस सूर्यप्रकाश असलेल्या ठिकाणी आणि भुसभुशीत जमिनीत चांगला वाढतो."
+    },
+    {
+        en: "Lily",
+        mr: "लिली",
+        enInfo: "Needs suitable sunlight and moist but well-drained soil.",
+        mrInfo: "लिलीला योग्य सूर्यप्रकाश आणि ओलसर पण पाण्याचा निचरा होणारी जमीन आवश्यक असते."
+    },
+    {
+        en: "Orchid",
+        mr: "ऑर्किड",
+        enInfo: "Requires good air circulation, filtered light and suitable growing medium.",
+        mrInfo: "ऑर्किडसाठी हवा खेळती राहणे, गाळलेला सूर्यप्रकाश आणि योग्य वाढीचे माध्यम आवश्यक असते."
+    },
+    {
+        en: "Bougainvillea",
+        mr: "बोगनवेल",
+        enInfo: "Prefers full sunlight and well-drained soil. It tolerates dry conditions.",
+        mrInfo: "बोगनवेलला भरपूर सूर्यप्रकाश आणि पाण्याचा निचरा होणारी जमीन आवडते."
+    },
+    {
+        en: "Periwinkle",
+        mr: "सदाफुली",
+        enInfo: "Grows well in warm weather and sunlight. It needs moderate watering.",
+        mrInfo: "सदाफुली उबदार हवामानात आणि सूर्यप्रकाशात चांगली वाढते. मध्यम पाणी द्यावे."
+    },
+    {
+        en: "Aster",
+        mr: "अॅस्टर",
+        enInfo: "Needs sunlight and fertile soil with proper drainage.",
+        mrInfo: "अॅस्टरला सूर्यप्रकाश आणि पाण्याचा योग्य निचरा होणारी सुपीक जमीन आवश्यक असते."
+    },
+    {
+        en: "Petunia",
+        mr: "पेटुनिया",
+        enInfo: "Grows well in sunlight and fertile soil. Remove dried flowers regularly.",
+        mrInfo: "पेटुनिया सूर्यप्रकाश आणि सुपीक जमिनीत चांगला वाढतो. सुकलेली फुले काढावीत."
+    },
+    {
+        en: "Zinnia",
+        mr: "झिनिया",
+        enInfo: "Prefers sunny locations and well-drained soil. Avoid overwatering.",
+        mrInfo: "झिनियाला सूर्यप्रकाश आणि पाण्याचा निचरा होणारी जमीन आवडते. जास्त पाणी देऊ नये."
+    },
+    {
+        en: "Crossandra",
+        mr: "अबोली",
+        enInfo: "Prefers warm conditions, bright light and moist, well-drained soil.",
+        mrInfo: "अबोलीला उबदार हवामान, भरपूर प्रकाश आणि ओलसर, निचरा होणारी जमीन आवडते."
+    }
+];
+
+function showFlowers() {
+    const lang = document.getElementById("languageSelect").value;
+    const grid = document.getElementById("flowerGrid");
+
+    document.getElementById("pageTitle").textContent =
+        lang === "mr" ? "फुलांची शेती" : "Flower Farming";
+
+    document.getElementById("pageSubtitle").textContent =
+        lang === "mr"
+        ? "२० लोकप्रिय फुले आणि त्यांची शेतीविषयक प्राथमिक माहिती."
+        : "Explore 20 popular flowers and their basic farming information.";
+
+    grid.innerHTML = "";
+
+    flowers.forEach((flower, index) => {
+        const name = lang === "mr" ? flower.mr : flower.en;
+        const info = lang === "mr" ? flower.mrInfo : flower.enInfo;
+
+        grid.innerHTML += `
+            <div class="flower-card">
+                <h2>${index + 1}. ${name}</h2>
+                <p>${info}</p>
+            </div>
+        `;
+    });
+}
+
+showFlowers();
+</script>
+
+</body>
+</html>

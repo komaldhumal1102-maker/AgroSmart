@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fruits | AgroSmart</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #e8f1df;
+    font-family: Arial, sans-serif;
+    color: #173d2b;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #176b3a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+h1 {
+    color: #176b3a;
+    margin-bottom: 8px;
+}
+
+select {
+    padding: 11px 16px;
+    border: 1px solid #75a65e;
+    border-radius: 9px;
+    background: white;
+    color: #176b3a;
+    font-weight: bold;
+}
+
+.crop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.crop-card {
+    background: #176b3a;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000015;
+    color: white;
+    transition: 0.3s;
+}
+
+.crop-card:hover {
+    transform: translateY(-5px);
+}
+
+.crop-card h3 {
+    color: #d9f99d;
+    font-size: 20px;
+}
+
+.crop-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tag {
+    color: #d9f99d;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="dashboard.html" class="back" id="back">← Back to Dashboard</a>
+
+    <div class="top">
+        <div>
+            <h1 id="heading">Fruits Plantation Guide</h1>
+            <p id="description">Explore 20 fruit crops and their basic farming requirements.</p>
+        </div>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+        </select>
+    </div>
+
+    <div class="crop-grid" id="fruitGrid"></div>
+
+</div>
+
+<script>
+
+const fruits = [
+{
+en:"Mango", mr:"आंबा",
+seasonEn:"Monsoon planting is common.",
+seasonMr:"पावसाळ्यात लागवड सामान्यतः केली जाते.",
+soilEn:"Deep, well-drained soil.",
+soilMr:"खोल आणि उत्तम निचरा होणारी जमीन."
+},
+{
+en:"Banana", mr:"केळी",
+seasonEn:"Warm climate with irrigation.",
+seasonMr:"उबदार हवामान आणि सिंचन आवश्यक.",
+soilEn:"Fertile, well-drained soil.",
+soilMr:"सुपीक आणि निचरा होणारी जमीन."
+},
+{
+en:"Grapes", mr:"द्राक्षे",
+seasonEn:"Planting depends on local climate.",
+seasonMr:"लागवड स्थानिक हवामानावर अवलंबून असते.",
+soilEn:"Well-drained medium soil.",
+soilMr:"मध्यम आणि निचरा होणारी जमीन."
+},
+{
+en:"Guava", mr:"पेरू",
+seasonEn:"Monsoon is a common planting period.",
+seasonMr:"पावसाळा हा लागवडीचा सामान्य काळ आहे.",
+soilEn:"Well-drained soil.",
+soilMr:"निचरा होणारी जमीन."
+},
+{
+en:"Papaya", mr:"पपई",
+seasonEn:"Can be planted in suitable warm conditions.",
+seasonMr:"योग्य उबदार हवामानात लागवड करता येते.",
+soilEn:"Fertile, well-drained soil.",
+soilMr:"सुपीक आणि निचरा होणारी जमीन."
+},
+{
+en:"Pomegranate", mr:"डाळिंब",
+seasonEn:"Planting season varies by region.",
+seasonMr:"लागवडीचा काळ प्रदेशानुसार बदलतो.",
+soilEn:"Well-drained light to medium soil.",
+soilMr:"हलकी ते मध्यम निचरा होणारी जमीन."
+},
+{
+en:"Orange", mr:"संत्रे",
+seasonEn:"Planting depends on local rainfall.",
+seasonMr:"लागवड स्थानिक पावसावर अवलंबून असते.",
+soilEn:"Deep, well-drained soil.",
+soilMr:"खोल आणि निचरा होणारी जमीन."
+},
+{
+en:"Sweet Lime", mr:"मोसंबी",
+seasonEn:"Suitable planting period varies by region.",
+seasonMr:"लागवडीचा योग्य काळ प्रदेशानुसार बदलतो.",
+soilEn:"Well-drained loamy soil.",
+soilMr:"निचरा होणारी पोयट्याची जमीन."
+},
+{
+en:"Apple", mr:"सफरचंद",
+seasonEn:"Suitable for cool climate regions.",
+seasonMr:"थंड हवामानाच्या प्रदेशात योग्य.",
+soilEn:"Deep, fertile, well-drained soil.",
+soilMr:"खोल, सुपीक आणि निचरा होणारी जमीन."
+},
+{
+en:"Pineapple", mr:"अननस",
+seasonEn:"Warm and humid conditions are suitable.",
+seasonMr:"उबदार आणि दमट हवामान योग्य.",
+soilEn:"Well-drained sandy loam soil.",
+soilMr:"निचरा होणारी वालुकामय पोयट्याची जमीन."
+},
+{
+en:"Watermelon", mr:"कलिंगड",
+seasonEn:"Usually grown in warm seasons.",
+seasonMr:"सामान्यतः उष्ण हंगामात घेतले जाते.",
+soilEn:"Sandy loam soil.",
+soilMr:"वालुकामय पोयट्याची जमीन."
+},
+{
+en:"Muskmelon", mr:"खरबूज",
+seasonEn:"Usually grown in warm weather.",
+seasonMr:"सामान्यतः उबदार हवामानात घेतले जाते.",
+soilEn:"Well-drained sandy soil.",
+soilMr:"निचरा होणारी वालुकामय जमीन."
+},
+{
+en:"Custard Apple", mr:"सीताफळ",
+seasonEn:"Monsoon planting is common.",
+seasonMr:"पावसाळ्यात लागवड सामान्य आहे.",
+soilEn:"Well-drained light soil.",
+soilMr:"हलकी आणि निचरा होणारी जमीन."
+},
+{
+en:"Jackfruit", mr:"फणस",
+seasonEn:"Monsoon is suitable for planting.",
+seasonMr:"पावसाळा लागवडीसाठी योग्य असतो.",
+soilEn:"Deep, fertile soil.",
+soilMr:"खोल आणि सुपीक जमीन."
+},
+{
+en:"Sapota", mr:"चिकू",
+seasonEn:"Planting depends on local conditions.",
+seasonMr:"लागवड स्थानिक परिस्थितीवर अवलंबून असते.",
+soilEn:"Well-drained soil.",
+soilMr:"निचरा होणारी जमीन."
+},
+{
+en:"Lemon", mr:"लिंबू",
+seasonEn:"Can be planted in suitable warm conditions.",
+seasonMr:"योग्य उबदार हवामानात लागवड करता येते.",
+soilEn:"Well-drained loamy soil.",
+soilMr:"निचरा होणारी पोयट्याची जमीन."
+},
+{
+en:"Strawberry", mr:"स्ट्रॉबेरी",
+seasonEn:"Cool season crop.",
+seasonMr:"थंड हंगामातील पीक.",
+soilEn:"Rich, well-drained soil.",
+soilMr:"सेंद्रिय पदार्थयुक्त आणि निचरा होणारी जमीन."
+},
+{
+en:"Litchi", mr:"लीची",
+seasonEn:"Warm, humid growing conditions.",
+seasonMr:"उबदार आणि दमट वाढीचे हवामान.",
+soilEn:"Deep, fertile soil.",
+soilMr:"खोल आणि सुपीक जमीन."
+},
+{
+en:"Amla", mr:"आवळा",
+seasonEn:"Monsoon planting is common.",
+seasonMr:"पावसाळ्यात लागवड सामान्य आहे.",
+soilEn:"Well-drained soil.",
+soilMr:"निचरा होणारी जमीन."
+},
+{
+en:"Jamun", mr:"जांभूळ",
+seasonEn:"Monsoon is a common planting period.",
+seasonMr:"पावसाळा हा लागवडीचा सामान्य काळ आहे.",
+soilEn:"Moist, well-drained soil.",
+soilMr:"ओलावा टिकवणारी आणि निचरा होणारी जमीन."
+}
+];
+
+function changeLanguage() {
+
+    const lang = document.getElementById("language").value;
+
+    document.getElementById("heading").textContent =
+        lang === "mr" ? "फळबाग लागवड मार्गदर्शक" : "Fruits Plantation Guide";
+
+    document.getElementById("description").textContent =
+        lang === "mr"
+        ? "२० फळपिके आणि त्यांची मूलभूत माहिती जाणून घ्या."
+        : "Explore 20 fruit crops and their basic farming requirements.";
+
+    document.getElementById("back").textContent =
+        lang === "mr" ? "← डॅशबोर्डवर परत जा" : "← Back to Dashboard";
+
+    document.getElementById("fruitGrid").innerHTML = fruits.map((fruit, index) => `
+        <div class="crop-card">
+            <span class="tag">${lang === "mr" ? "फळपीक " + (index+1) : "FRUIT " + (index+1)}</span>
+            <h3>${fruit[lang]}</h3>
+            <p><strong>${lang === "mr" ? "हंगाम:" : "Season:"}</strong> ${lang === "mr" ? fruit.seasonMr : fruit.seasonEn}</p>
+            <p><strong>${lang === "mr" ? "माती:" : "Soil:"}</strong> ${lang === "mr" ? fruit.soilMr : fruit.soilEn}</p>
+        </div>
+    `).join("");
+}
+
+changeLanguage();
+
+</script>
+
+</body>
+</html>

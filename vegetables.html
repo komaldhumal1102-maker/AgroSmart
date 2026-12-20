@@ -1,0 +1,348 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetables | AgroSmart</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 35px;
+            background: #f0f7f1;
+            font-family: Arial, sans-serif;
+            color: #173d2b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .language-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .language-buttons button {
+            background: #397d55;
+            color: white;
+            border: 1px solid #c9e2cf;
+            padding: 11px 25px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .language-buttons button.active {
+            background: #14532d;
+            border: 2px solid #14532d;
+        }
+
+        h1 {
+            color: #176b3a;
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .crop-card {
+            background: #397d55;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid #c9e2cf;
+            box-shadow: 0 5px 20px #00000010;
+            transition: 0.3s;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .crop-card h3 {
+            color: #ffffff;
+            margin-top: 0;
+        }
+
+        .crop-card p {
+            background: transparent;
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.6;
+            padding: 0;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            .crop-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .crop-card {
+                padding: 15px;
+            }
+
+            .crop-card h3 {
+                font-size: 16px;
+            }
+
+            .crop-card p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="dashboard.html" class="back" id="backLink">← Back to Dashboard</a>
+
+    <div class="language-buttons">
+        <button id="mrBtn" onclick="changeLanguage('mr')">मराठी</button>
+        <button id="enBtn" class="active" onclick="changeLanguage('en')">English</button>
+    </div>
+
+    <h1 id="pageTitle">Vegetables Plantation Guide</h1>
+    <p id="pageDescription">Explore vegetable crops and their basic farming requirements.</p>
+
+    <div class="crop-grid" id="cropGrid"></div>
+
+</div>
+
+<script>
+const crops = [
+    {
+        en: "Tomato",
+        mr: "टोमॅटो",
+        seasonEn: "Winter and suitable summer conditions.",
+        seasonMr: "हिवाळा आणि योग्य परिस्थितीत उन्हाळ्यातही लागवड.",
+        soilEn: "Well-drained fertile soil.",
+        soilMr: "पाण्याचा चांगला निचरा होणारी सुपीक माती."
+    },
+    {
+        en: "Potato",
+        mr: "बटाटा",
+        seasonEn: "Mainly Rabi.",
+        seasonMr: "मुख्यतः रब्बी हंगाम.",
+        soilEn: "Loose, well-drained soil.",
+        soilMr: "भुसभुशीत आणि पाण्याचा निचरा होणारी माती."
+    },
+    {
+        en: "Onion",
+        mr: "कांदा",
+        seasonEn: "Kharif and Rabi.",
+        seasonMr: "खरीप आणि रब्बी हंगाम.",
+        soilEn: "Fertile, well-drained soil.",
+        soilMr: "सुपीक आणि पाण्याचा चांगला निचरा होणारी माती."
+    },
+    {
+        en: "Brinjal",
+        mr: "वांगी",
+        seasonEn: "Suitable warm conditions.",
+        seasonMr: "उबदार हवामानात लागवड योग्य.",
+        soilEn: "Fertile loamy soil.",
+        soilMr: "सुपीक पोयट्याची माती."
+    },
+    {
+        en: "Okra (Lady Finger)",
+        mr: "भेंडी",
+        seasonEn: "Kharif and summer.",
+        seasonMr: "खरीप आणि उन्हाळी हंगाम.",
+        soilEn: "Well-drained fertile loamy soil.",
+        soilMr: "पाण्याचा निचरा होणारी सुपीक पोयट्याची माती."
+    },
+    {
+        en: "Cabbage",
+        mr: "कोबी",
+        seasonEn: "Rabi and cool season.",
+        seasonMr: "रब्बी आणि थंड हवामानाचा हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Cauliflower",
+        mr: "फुलकोबी",
+        seasonEn: "Mainly Rabi.",
+        seasonMr: "मुख्यतः रब्बी हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Green Peas",
+        mr: "हिरवे वाटाणे",
+        seasonEn: "Rabi (winter).",
+        seasonMr: "रब्बी (हिवाळी) हंगाम.",
+        soilEn: "Well-drained sandy loam soil.",
+        soilMr: "पाण्याचा निचरा होणारी वालुकामय पोयट्याची माती."
+    },
+    {
+        en: "Green Chilli",
+        mr: "हिरवी मिरची",
+        seasonEn: "Kharif and Rabi.",
+        seasonMr: "खरीप आणि रब्बी हंगाम.",
+        soilEn: "Well-drained fertile loamy soil.",
+        soilMr: "पाण्याचा निचरा होणारी सुपीक पोयट्याची माती."
+    },
+    {
+        en: "Garlic",
+        mr: "लसूण",
+        seasonEn: "Mainly Rabi (winter).",
+        seasonMr: "मुख्यतः रब्बी (हिवाळी) हंगाम.",
+        soilEn: "Loose, fertile and well-drained soil.",
+        soilMr: "भुसभुशीत, सुपीक आणि पाण्याचा निचरा होणारी माती."
+    },
+    {
+        en: "Bottle Gourd",
+        mr: "दुधी भोपळा",
+        seasonEn: "Kharif and summer.",
+        seasonMr: "खरीप आणि उन्हाळी हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Bitter Gourd",
+        mr: "कारले",
+        seasonEn: "Kharif and summer.",
+        seasonMr: "खरीप आणि उन्हाळी हंगाम.",
+        soilEn: "Well-drained fertile sandy loam soil.",
+        soilMr: "पाण्याचा निचरा होणारी सुपीक वालुकामय पोयट्याची माती."
+    },
+    {
+        en: "Pumpkin",
+        mr: "भोपळा",
+        seasonEn: "Kharif and summer.",
+        seasonMr: "खरीप आणि उन्हाळी हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Cucumber",
+        mr: "काकडी",
+        seasonEn: "Summer and Kharif.",
+        seasonMr: "उन्हाळी आणि खरीप हंगाम.",
+        soilEn: "Well-drained sandy loam soil.",
+        soilMr: "पाण्याचा निचरा होणारी वालुकामय पोयट्याची माती."
+    },
+    {
+        en: "Capsicum",
+        mr: "ढोबळी मिरची",
+        seasonEn: "Rabi and summer.",
+        seasonMr: "रब्बी आणि उन्हाळी हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Drumstick",
+        mr: "शेवगा",
+        seasonEn: "Can be grown throughout the year.",
+        seasonMr: "वर्षभर लागवड करता येते.",
+        soilEn: "Well-drained sandy loam soil.",
+        soilMr: "पाण्याचा निचरा होणारी वालुकामय पोयट्याची माती."
+    },
+    {
+        en: "Spinach",
+        mr: "पालक",
+        seasonEn: "Rabi and cool season.",
+        seasonMr: "रब्बी आणि थंड हवामानाचा हंगाम.",
+        soilEn: "Fertile, moist and well-drained loamy soil.",
+        soilMr: "सुपीक, ओलावा टिकवणारी आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    },
+    {
+        en: "Carrot",
+        mr: "गाजर",
+        seasonEn: "Mainly Rabi (winter).",
+        seasonMr: "मुख्यतः रब्बी (हिवाळी) हंगाम.",
+        soilEn: "Deep, loose and sandy loam soil.",
+        soilMr: "खोल, भुसभुशीत आणि वालुकामय पोयट्याची माती."
+    },
+    {
+        en: "Lettuce",
+        mr: "लेट्यूस (सलाड पत्ता)",
+        seasonEn: "Rabi and cool season.",
+        seasonMr: "रब्बी आणि थंड हवामानाचा हंगाम.",
+        soilEn: "Fertile, moist and well-drained soil.",
+        soilMr: "सुपीक, ओलावा टिकवणारी आणि पाण्याचा निचरा होणारी माती."
+    },
+    {
+        en: "Broccoli",
+        mr: "ब्रोकोली",
+        seasonEn: "Mainly Rabi (winter).",
+        seasonMr: "मुख्यतः रब्बी (हिवाळी) हंगाम.",
+        soilEn: "Fertile, well-drained loamy soil.",
+        soilMr: "सुपीक आणि पाण्याचा निचरा होणारी पोयट्याची माती."
+    }
+];
+
+function changeLanguage(language) {
+    const isMarathi = language === "mr";
+
+    document.documentElement.lang = isMarathi ? "mr" : "en";
+
+    document.getElementById("backLink").textContent =
+        isMarathi ? "← डॅशबोर्डवर परत जा" : "← Back to Dashboard";
+
+    document.getElementById("pageTitle").textContent =
+        isMarathi ? "भाजीपाला लागवड मार्गदर्शक" : "Vegetables Plantation Guide";
+
+    document.getElementById("pageDescription").textContent =
+        isMarathi
+        ? "विविध भाज्या आणि त्यांच्या लागवडीसाठी आवश्यक माहिती जाणून घ्या."
+        : "Explore vegetable crops and their basic farming requirements.";
+
+    document.getElementById("mrBtn").classList.toggle("active", isMarathi);
+    document.getElementById("enBtn").classList.toggle("active", !isMarathi);
+
+    const grid = document.getElementById("cropGrid");
+    grid.innerHTML = "";
+
+    crops.forEach(crop => {
+        const card = document.createElement("div");
+        card.className = "crop-card";
+
+        const name = isMarathi ? crop.mr : crop.en;
+        const season = isMarathi ? crop.seasonMr : crop.seasonEn;
+        const soil = isMarathi ? crop.soilMr : crop.soilEn;
+
+        const heading = document.createElement("h3");
+        heading.textContent = name;
+
+        const seasonText = document.createElement("p");
+        seasonText.textContent = (isMarathi ? "हंगाम: " : "Season: ") + season;
+
+        const soilText = document.createElement("p");
+        soilText.textContent = (isMarathi ? "माती: " : "Soil: ") + soil;
+
+        card.appendChild(heading);
+        card.appendChild(seasonText);
+        card.appendChild(soilText);
+        grid.appendChild(card);
+    });
+}
+
+changeLanguage("en");
+</script>
+
+</body>
+</html>
