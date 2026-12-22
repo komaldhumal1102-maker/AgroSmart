@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroSmart | Region & Season</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'DM Sans',sans-serif;
+}
+
+body {
+    background:linear-gradient(135deg,#e1ead0 0%,#a5c96b 55%,#5f8248 100%);
+    background-attachment:fixed;
+    color:#20352a;
+}
+
+header {
+    background:#ffffff;
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 15px #183b2510;
+}
+
+.logo {
+    color:#16834a;
+    font-size:24px;
+    font-weight:800;
+}
+
+header a {
+    text-decoration:none;
+    color:#16834a;
+    font-weight:700;
+}
+
+.container {
+    max-width:1100px;
+    margin:auto;
+    padding:35px 25px;
+}
+
+.hero {
+    background:linear-gradient(120deg,#126b3d,#36a66a);
+    color:white;
+    padding:38px;
+    border-radius:22px;
+    margin-bottom:30px;
+}
+
+.hero h1 {
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.hero p {
+    line-height:1.7;
+}
+
+.section-title {
+    font-size:23px;
+    margin:30px 0 18px;
+}
+
+.filter-box {
+    background:linear-gradient(135deg,#e1ead0,#a5c96b,#5f8248);
+    padding:28px;
+    border-radius:20px;
+    border:1px solid #a5c96b;
+}
+
+.filter-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+label {
+    display:block;
+    font-weight:700;
+    margin-bottom:9px;
+}
+
+select {
+    width:100%;
+    padding:15px;
+    border:1px solid #dce8df;
+    border-radius:10px;
+    background:white;
+    font-size:15px;
+    outline:none;
+}
+
+button {
+    margin-top:23px;
+    padding:15px 28px;
+    background:#16834a;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.result {
+    display:none;
+    margin-top:25px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 5px 20px #173c2510;
+}
+
+.crop-list {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:18px;
+}
+
+.crop-item {
+    background:#eff8f1;
+    padding:18px;
+    border-radius:12px;
+    color:#1d5737;
+    font-weight:700;
+}
+
+.crop-item span {
+    display:block;
+    font-size:13px;
+    color:#718078;
+    margin-top:6px;
+    font-weight:500;
+}
+
+footer {
+    text-align:center;
+    padding:25px;
+    color:#ffffff;
+}
+
+@media(max-width:600px) {
+    .hero {padding:25px;}
+    .hero h1 {font-size:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><i data-lucide="sprout"></i> AgroSmart</div>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Region & Season Filter</h1>
+    <p>Find suitable crops according to your state and farming season.</p>
+    <p>तुमच्या भागानुसार आणि हंगामानुसार योग्य पिके निवडा.</p>
+</section>
+
+<h2 class="section-title">Select Your Farming Region</h2>
+
+<section class="filter-box">
+
+    <div class="filter-grid">
+
+        <div>
+            <label for="state">Select State / राज्य</label>
+            <select id="state">
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="season">Select Season / हंगाम</label>
+            <select id="season">
+                <option value="">Choose Season</option>
+                <option value="Kharif">Kharif (खरीप)</option>
+                <option value="Rabi">Rabi (रब्बी)</option>
+                <option value="Zaid">Zaid (उन्हाळी)</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button onclick="showCrops()">Find Suitable Crops</button>
+
+</section>
+
+<section class="result" id="result">
+
+    <h2 style="color:#16834a;">Suitable Crops for You 🌱</h2>
+
+    <p id="regionInfo" style="margin-top:10px;color:#718078;"></p>
+
+    <div class="crop-list" id="cropList"></div>
+
+    <div style="margin-top:22px;background:#eff8f1;padding:18px;border-radius:12px;">
+        <h3 style="color:#1d5737;">Sowing Period / पेरणीचा कालावधी</h3>
+        <p id="sowingPeriod" style="margin-top:10px;line-height:1.7;"></p>
+    </div>
+
+    <p style="margin-top:15px;font-size:12px;color:#718078;">
+        Demo suggestions only. Actual crop suitability and sowing dates depend on district, rainfall, soil and local agricultural guidance.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    AgroSmart © 2026 | Smart Agriculture Platform
+</footer>
+
+<script>
+
+function showCrops() {
+
+    const state = document.getElementById("state").value;
+    const season = document.getElementById("season").value;
+
+    if (!season) {
+        alert("Please select a farming season.");
+        return;
+    }
+
+    const cropData = {
+
+        Kharif: [
+            ["Cotton","कापूस"],
+            ["Soybean","सोयाबीन"],
+            ["Maize","मका"],
+            ["Rice","भात"],
+            ["Tur","तूर"],
+            ["Groundnut","भुईमूग"]
+        ],
+
+        Rabi: [
+            ["Wheat","गहू"],
+            ["Gram","हरभरा"],
+            ["Onion","कांदा"],
+            ["Jowar","ज्वारी"],
+            ["Mustard","मोहरी"],
+            ["Peas","वाटाणा"]
+        ],
+
+        Zaid: [
+            ["Watermelon","कलिंगड"],
+            ["Muskmelon","खरबूज"],
+            ["Cucumber","काकडी"],
+            ["Bitter Gourd","कारले"],
+            ["Pumpkin","भोपळा"],
+            ["Green Gram","मूग"]
+        ]
+
+    };
+
+    const sowing = {
+        Kharif:"Generally June to July, depending on monsoon arrival.",
+        Rabi:"Generally October to December, depending on crop and local conditions.",
+        Zaid:"Generally February to April, depending on irrigation and local conditions."
+    };
+
+    const crops = cropData[season];
+
+    document.getElementById("regionInfo").innerText =
+        "State: " + state + " | Season: " + season;
+
+    document.getElementById("cropList").innerHTML =
+        crops.map(crop =>
+            `<div class="crop-item">${crop[0]}<span>${crop[1]}</span></div>`
+        ).join("");
+
+    document.getElementById("sowingPeriod").innerText = sowing[season];
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+lucide.createIcons();
+
+</script>
+
+</body>
+</html>

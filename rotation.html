@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSmart | Crop Rotation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #e1ead0, #a5c96b, #5f8248);
+            min-height: 100vh;
+            padding: 25px;
+            color: #173b25;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #14532d;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading p {
+            color: #426b38;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        .heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            margin: 8px 0;
+            color: #14532d;
+        }
+
+        .heading span {
+            color: #365a35;
+        }
+
+        .main-card {
+            background: rgba(255,255,255,0.55);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(30,70,30,0.10);
+        }
+
+        .main-card h2 {
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 10px;
+            color: #14532d;
+        }
+
+        .main-card .description {
+            color: #496348;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: #214d2d;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #a5c28e;
+            border-radius: 10px;
+            background: #f8fff2;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            padding: 15px;
+            background: #14532d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .analyze-btn:hover {
+            background: #236b3c;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .result-title {
+            color: #14532d;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .crop-item {
+            background: #e4f0d5;
+            border: 1px solid #b5d09c;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .crop-item h3 {
+            color: #14532d;
+            margin-bottom: 7px;
+        }
+
+        .crop-item p {
+            color: #4c6844;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .info-box {
+            background: #d5e8c2;
+            border-left: 4px solid #397a3e;
+            padding: 16px;
+            border-radius: 9px;
+            margin-top: 20px;
+            color: #315638;
+            line-height: 1.6;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #53674c;
+            line-height: 1.6;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 15px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+
+            .main-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <div class="logo">🌱 AgroSmart</div>
+        <a href="dashboard.html" class="back-btn">← Dashboard</a>
+    </div>
+
+    <div class="heading">
+        <p>SMART FARMING FEATURE</p>
+        <h1>Crop Rotation & Companion Suggestions</h1>
+        <span>Plan your next crop and support healthier soil.</span>
+    </div>
+
+    <div class="main-card">
+
+        <h2>Choose Your Previous Crop</h2>
+        <p class="description">
+            Select the crop you have grown. AgroSmart will show some
+            possible crop rotation options.
+        </p>
+
+        <label for="previousCrop">Select Previous Crop</label>
+
+        <select id="previousCrop">
+            <option value="">-- Select Crop --</option>
+            <option value="cotton">Cotton</option>
+            <option value="maize">Maize</option>
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="sugarcane">Sugarcane</option>
+            <option value="soybean">Soybean</option>
+        </select>
+
+        <button class="analyze-btn" onclick="suggestCrops()">
+            Find Next Crop Suggestions
+        </button>
+
+        <div id="result">
+            <h2 class="result-title">🌿 Suggested Next Crops</h2>
+            <div class="crop-grid" id="cropSuggestions"></div>
+            <div class="info-box" id="soilInfo"></div>
+        </div>
+
+        <p class="note">
+            Note: These are general educational demo suggestions.
+            Actual crop rotation depends on soil condition, season,
+            rainfall, irrigation and local agricultural guidance.
+        </p>
+
+    </div>
+</div>
+
+<script>
+    const cropData = {
+        cotton: {
+            crops: [
+                ["Soybean", "A legume crop that can support soil nitrogen."],
+                ["Groundnut", "A legume option for crop rotation."],
+                ["Green Gram", "A short-duration legume crop."],
+                ["Tur (Pigeon Pea)", "A legume crop used in rotation."]
+            ],
+            info: "Legume crops may help improve soil nitrogen through biological nitrogen fixation."
+        },
+
+        maize: {
+            crops: [
+                ["Soybean", "A legume crop suitable for rotation planning."],
+                ["Groundnut", "A legume option after maize."],
+                ["Green Gram", "A short-duration crop option."],
+                ["Tur (Pigeon Pea)", "Another legume rotation option."]
+            ],
+            info: "Rotating maize with legumes can diversify the cropping system."
+        },
+
+        rice: {
+            crops: [
+                ["Green Gram", "A short-duration legume option."],
+                ["Black Gram", "A legume crop for rotation planning."],
+                ["Chickpea (Gram)", "A possible pulse crop in suitable conditions."],
+                ["Lentil", "A pulse crop option where climate and soil permit."]
+            ],
+            info: "After rice, suitable pulse crops may be considered depending on water availability and season."
+        },
+
+        wheat: {
+            crops: [
+                ["Green Gram", "A short-duration legume crop."],
+                ["Soybean", "A legume option in suitable seasons."],
+                ["Groundnut", "An alternative legume crop."],
+                ["Chickpea (Gram)", "A pulse crop for suitable conditions."]
+            ],
+            info: "Including legumes in rotation can improve crop diversity."
+        },
+
+        sugarcane: {
+            crops: [
+                ["Green Gram", "A short-duration legume option."],
+                ["Soybean", "A legume crop for suitable conditions."],
+                ["Groundnut", "A possible rotation crop."],
+                ["Chickpea (Gram)", "A pulse crop option."]
+            ],
+            info: "Crop choice after sugarcane depends strongly on the field condition and remaining soil moisture."
+        },
+
+        soybean: {
+            crops: [
+                ["Wheat", "A cereal crop option in suitable Rabi conditions."],
+                ["Jowar", "A cereal crop for suitable conditions."],
+                ["Maize", "An alternative cereal crop."],
+                ["Onion", "A vegetable crop option where suitable."]
+            ],
+            info: "Rotating legumes with non-legume crops helps diversify nutrient demands."
+        }
+    };
+
+    function suggestCrops() {
+        const selected = document.getElementById("previousCrop").value;
+
+        if (!selected) {
+            alert("Please select your previous crop first.");
+            return;
+        }
+
+        const data = cropData[selected];
+        const suggestionBox = document.getElementById("cropSuggestions");
+
+        suggestionBox.innerHTML = "";
+
+        data.crops.forEach(crop => {
+            suggestionBox.innerHTML += `
+                <div class="crop-item">
+                    <h3>🌱 ${crop[0]}</h3>
+                    <p>${crop[1]}</p>
+                </div>
+            `;
+        });
+
+        document.getElementById("soilInfo").textContent = data.info;
+        document.getElementById("result").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
