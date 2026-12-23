@@ -1,0 +1,144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgroSmart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #071b15;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #f2f8f1;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            background: #102c21;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid rgba(166,218,177,.2);
+        }
+
+        .logo {
+            text-align: center;
+            color: #8ed65a;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9bb4a5;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #315343;
+            border-radius: 9px;
+            background: #071b15;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8ed65a;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 9px;
+            background: #8ed65a;
+            color: #071b15;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 22px;
+            color: #9bb4a5;
+            font-size: 14px;
+        }
+
+        a {
+            color: #8ed65a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">🌱 AgroSmart</div>
+
+        <h2>Welcome Back, Farmer!</h2>
+
+        <p class="subtitle">Login to your AgroSmart Account</p>
+
+        <form onsubmit="loginDemo(event)">
+
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile" placeholder="Enter mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="register">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+    </div>
+
+    <script>
+        function loginDemo(event) {
+            event.preventDefault();
+            alert("Demo Login UI is working!");
+        }
+    </script>
+
+</body>
+</html>
+```
